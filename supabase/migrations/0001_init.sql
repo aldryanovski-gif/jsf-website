@@ -1,4 +1,4 @@
--- Журналистически площад — начална схема.
+-- Площад журналист — начална схема.
 -- Пуска се веднъж в Supabase Studio → SQL Editor.
 
 create table if not exists public.news (
