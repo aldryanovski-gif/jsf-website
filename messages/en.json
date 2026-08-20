@@ -1,0 +1,213 @@
+{
+  "site": {
+    "name": "Journalist Square Foundation",
+    "legalName": "Journalist Square Foundation",
+    "tagline": "A foundation for free speech, independent journalism and media literacy.",
+    "titleTemplate": "%s — Journalist Square Foundation"
+  },
+  "nav": {
+    "about": "About",
+    "work": "Our work",
+    "news": "News",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skipToContent": "Skip to content"
+  },
+  "langToggle": {
+    "label": "Language",
+    "bg": "БГ",
+    "en": "EN"
+  },
+  "home": {
+    "metaTitle": "Journalist Square Foundation",
+    "metaDescription": "The Journalist Square Foundation works for press freedom, against disinformation and for media literacy in Bulgaria.",
+    "eyebrow": "Foundation · Sofia",
+    "headline": {
+      "before": "Free speech needs a ",
+      "accent": "square",
+      "after": "."
+    },
+    "subline": "The Journalist Square Foundation defends press freedom, counters disinformation and teaches people to read the media critically.",
+    "ctaPrimary": "What we do",
+    "ctaSecondary": "Latest news",
+    "programs": {
+      "label": "What we do",
+      "heading": "Three directions, one goal",
+      "items": [
+        {
+          "number": "01",
+          "title": "Press freedom",
+          "text": "We track pressure on journalists, document the cases and stand behind the people who ask the uncomfortable questions."
+        },
+        {
+          "number": "02",
+          "title": "Against disinformation",
+          "text": "We check claims, trace how manipulation spreads and explain its mechanics in plain language."
+        },
+        {
+          "number": "03",
+          "title": "Media literacy",
+          "text": "Training for students, teachers and communities — how to identify a source, verify a story and think past the headline."
+        }
+      ]
+    },
+    "quote": {
+      "text": "The square never closes. Neither does the conversation.",
+      "attribution": "— a principle of the foundation"
+    },
+    "news": {
+      "label": "News",
+      "heading": "From the square",
+      "cta": "All news",
+      "empty": "Coming soon."
+    },
+    "gallery": {
+      "label": "Gallery",
+      "heading": "Moments",
+      "cta": "Full gallery",
+      "empty": "Coming soon."
+    }
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "Mission, principles, team and documents of the Journalist Square Foundation.",
+    "label": "About",
+    "heading": "Who we are",
+    "lead": "Journalist Square is an independent public-benefit foundation. We work for an environment where journalism can ask questions without fear, and where people have what they need to judge the answers.",
+    "mission": {
+      "heading": "Why we exist",
+      "paragraphs": [
+        "A square is where people gather to speak out loud. When it narrows, so does the chance of understanding what is actually happening. Free journalism is what keeps it open.",
+        "In recent years, pressure on reporters in Bulgaria has moved from outright bans to quieter instruments: lawsuits, withdrawn advertising, refused access to information. At the same time, the flow of deliberately false claims has grown faster than the capacity to check it.",
+        "The foundation works on all three fronts — it protects the people who investigate, takes manipulation apart in public, and teaches readers to recognise it themselves."
+      ]
+    },
+    "principles": {
+      "heading": "How we work",
+      "items": [
+        {
+          "number": "01",
+          "title": "Verifiable, not persuasive",
+          "text": "Every claim we publish rests on a source the reader can open for themselves."
+        },
+        {
+          "number": "02",
+          "title": "Independent of every side",
+          "text": "We do not work for a party, an institution or a business. Our funding and spending are public."
+        },
+        {
+          "number": "03",
+          "title": "Free to republish",
+          "text": "Our reports and materials may be used freely with attribution."
+        }
+      ]
+    },
+    "team": {
+      "heading": "Team",
+      "empty": "Coming soon.",
+      "members": []
+    },
+    "documents": {
+      "heading": "Documents",
+      "empty": "Coming soon.",
+      "items": []
+    }
+  },
+  "work": {
+    "metaTitle": "Our work",
+    "metaDescription": "The foundation's three programmes: press freedom, countering disinformation, media literacy.",
+    "label": "Our work",
+    "heading": "Three directions, one goal",
+    "lead": "The three programmes feed each other. Cases of pressure show where the weak point is, fact-checking shows how it gets used, and the training makes the next generation of readers harder to mislead.",
+    "programs": [
+      {
+        "number": "01",
+        "title": "Press freedom",
+        "lead": "We stand behind the people who ask the uncomfortable questions.",
+        "paragraphs": [
+          "We track and document cases of pressure on journalists in Bulgaria — lawsuits over a story, advertising suddenly pulled, refused access to public information, threats. Each case is recorded to the same template, so that it can later be compared and the direction of travel becomes visible.",
+          "Once a year we bring the findings together in a report, which is free to republish."
+        ],
+        "items": [
+          "documenting cases of pressure",
+          "legal orientation and referral to lawyers",
+          "an annual report on the environment",
+          "public positions on specific cases"
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Against disinformation",
+        "lead": "We take manipulation apart instead of merely denying it.",
+        "paragraphs": [
+          "We check specific claims that are spreading widely and trace their route — where a thing starts, who picks it up, how it acquires credibility along the way.",
+          "Explaining the mechanics lasts longer than a rebuttal. So we describe the steps: next time they look the same, even when the subject is different."
+        ],
+        "items": [
+          "checking specific claims",
+          "tracing how a story spreads",
+          "analysis of recurring techniques",
+          "materials for media to republish"
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Media literacy",
+        "lead": "One exercise is worth more than one lecture.",
+        "paragraphs": [
+          "We run training for students, teachers and communities. We do not start with theory but with the phones in the room — everyone finds the last news story they forwarded to someone, and checks it.",
+          "We also work with teachers, so that the exercise continues after we leave, as part of their lessons."
+        ],
+        "items": [
+          "training in schools",
+          "workshops for teachers",
+          "sessions in community centres",
+          "teaching materials free to use"
+        ]
+      }
+    ]
+  },
+  "news": {
+    "metaTitle": "News",
+    "metaDescription": "News and positions of the Journalist Square Foundation.",
+    "label": "News",
+    "heading": "From the square",
+    "empty": "Coming soon.",
+    "backToNews": "Back to news"
+  },
+  "gallery": {
+    "metaTitle": "Gallery",
+    "metaDescription": "Moments from the foundation's events and training sessions.",
+    "label": "Gallery",
+    "heading": "Moments",
+    "empty": "Coming soon."
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Get in touch with the Journalist Square Foundation.",
+    "label": "Contact",
+    "heading": "Write to us",
+    "lead": "For media enquiries, reports of pressure on journalists, invitations to run training, or proposals to work together — email is fastest.",
+    "emailLabel": "Email",
+    "addressLabel": "Address",
+    "address": "Sofia, Bulgaria",
+    "pressHeading": "For media",
+    "pressText": "Our materials and reports may be republished freely with attribution. If you need a comment on a specific case, write to us and we will reply as quickly as we can.",
+    "writeCta": "Write to us"
+  },
+  "footer": {
+    "mission": "A foundation for free speech, independent journalism and media literacy.",
+    "navHeading": "Site",
+    "contactHeading": "Contact",
+    "rights": "All rights reserved."
+  },
+  "common": {
+    "soon": "Coming soon.",
+    "readMore": "Read",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This address leads nowhere. Head back to the home page.",
+    "backHome": "Go home"
+  }
+}
