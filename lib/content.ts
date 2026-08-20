@@ -10,8 +10,10 @@ export type NewsItem = {
   title: string;
   excerpt: string;
   body: string;
-  coverUrl: string | null;
+  coverUrl: string;
   publishedAt: string;
+  /** Примерно съдържание — показва се с малък етикет, вместо „(пример)“ в заглавието. */
+  isSample: boolean;
 };
 
 export type GalleryImage = {
@@ -29,6 +31,7 @@ type NewsRow = {
   body_bg: string | null;
   body_en: string | null;
   cover_url: string | null;
+  is_sample: boolean | null;
   published_at: string;
 };
 
@@ -41,7 +44,10 @@ type GalleryRow = {
 };
 
 const NEWS_COLUMNS =
-  "slug,title_bg,title_en,excerpt_bg,excerpt_en,body_bg,body_en,cover_url,published_at";
+  "slug,title_bg,title_en,excerpt_bg,excerpt_en,body_bg,body_en,cover_url,is_sample,published_at";
+/** Корица за публикации, които нямат своя. */
+export const NEWS_COVER_FALLBACK = "/visuals/news/news-cover-fallback.png";
+
 const GALLERY_COLUMNS = "id,image_url,caption_bg,caption_en,sort_order";
 
 /**
@@ -52,47 +58,50 @@ const GALLERY_COLUMNS = "id,image_url,caption_bg,caption_en,sort_order";
 const SAMPLE_NEWS: NewsRow[] = [
   {
     slug: "primer-obuchenie-media-gramotnost-plovdiv",
-    title_bg: "Обучение по медийна грамотност в Пловдив (пример)",
-    title_en: "A media literacy workshop in Plovdiv (example)",
+    title_bg: "Обучение по медийна грамотност в Пловдив",
+    title_en: "A media literacy workshop in Plovdiv",
     excerpt_bg:
       "Четиридесет ученици от три гимназии прекараха два дни в проверка на новини, които вече бяха споделили. Половината от тях не издържаха проверката.",
     excerpt_en:
       "Forty students from three high schools spent two days fact-checking stories they had already shared. Half of them did not survive the check.",
     body_bg:
-      "Това е примерна публикация. Текстът се пише на **Markdown**.\n\n## Как мина\n\nЗапочнахме с едно просто упражнение: всеки извади телефона си и намери последната новина, която е препратил на някого.\n\n- проверка на източника\n- проверка на датата\n- проверка на снимката\n\n> Половината материали не издържаха и трите проверки.\n\nВторият ден беше за инструментите — обратно търсене на изображения, архиви на страници, регистри на фирми.",
+      "## Как мина\n\nЗапочнахме с едно просто упражнение: всеки извади телефона си и намери последната новина, която е препратил на някого.\n\n- проверка на източника\n- проверка на датата\n- проверка на снимката\n\n> Половината материали не издържаха и трите проверки.\n\nВторият ден беше за инструментите — обратно търсене на изображения, архиви на страници, регистри на фирми.",
     body_en:
-      "This is an example post. The text is written in **Markdown**.\n\n## How it went\n\nWe started with a simple exercise: everyone took out their phone and found the last news story they had forwarded to someone.\n\n- check the source\n- check the date\n- check the picture\n\n> Half of the stories failed all three checks.\n\nThe second day was about the tools — reverse image search, page archives, company registers.",
-    cover_url: null,
+      "## How it went\n\nWe started with a simple exercise: everyone took out their phone and found the last news story they had forwarded to someone.\n\n- check the source\n- check the date\n- check the picture\n\n> Half of the stories failed all three checks.\n\nThe second day was about the tools — reverse image search, page archives, company registers.",
+    cover_url: "/visuals/news/news-cover-media-literacy.png",
+    is_sample: true,
     published_at: "2026-07-28T09:00:00Z",
   },
   {
     slug: "primer-godishen-doklad-natisk-varhu-zhurnalisti",
-    title_bg: "Годишен доклад: натискът върху журналисти (пример)",
-    title_en: "Annual report: pressure on journalists (example)",
+    title_bg: "Годишен доклад: натискът върху журналисти",
+    title_en: "Annual report: pressure on journalists",
     excerpt_bg:
       "Документирахме деветнадесет случая на съдебен и икономически натиск върху репортери през изминалата година. Докладът е свободен за препечатване.",
     excerpt_en:
       "We documented nineteen cases of legal and economic pressure on reporters over the past year. The report is free to republish.",
     body_bg:
-      "Това е примерна публикация.\n\n## Какво съдържа докладът\n\nДеветнадесет случая, подредени по вид натиск, с описание на хода им и на изхода, ако има такъв.\n\n1. съдебни дела срещу публикации\n2. оттеглени реклами след критичен материал\n3. отказан достъп до обществена информация\n\nДокладът може да се препечатва свободно с посочване на източника.",
+      "## Какво съдържа докладът\n\nДеветнадесет случая, подредени по вид натиск, с описание на хода им и на изхода, ако има такъв.\n\n1. съдебни дела срещу публикации\n2. оттеглени реклами след критичен материал\n3. отказан достъп до обществена информация\n\nДокладът може да се препечатва свободно с посочване на източника.",
     body_en:
-      "This is an example post.\n\n## What the report contains\n\nNineteen cases, grouped by type of pressure, with a description of how each developed and how it ended, where it did.\n\n1. lawsuits against publications\n2. advertising pulled after a critical story\n3. refused access to public information\n\nThe report may be republished freely with attribution.",
-    cover_url: null,
+      "## What the report contains\n\nNineteen cases, grouped by type of pressure, with a description of how each developed and how it ended, where it did.\n\n1. lawsuits against publications\n2. advertising pulled after a critical story\n3. refused access to public information\n\nThe report may be republished freely with attribution.",
+    cover_url: "/visuals/news/news-cover-annual-report.png",
+    is_sample: true,
     published_at: "2026-06-12T09:00:00Z",
   },
   {
     slug: "primer-kak-se-razpada-edna-manipulaciya",
-    title_bg: "Как се разпада една манипулация (пример)",
-    title_en: "How a piece of manipulation falls apart (example)",
+    title_bg: "Как се разпада една манипулация",
+    title_en: "How a piece of manipulation falls apart",
     excerpt_bg:
       "Проследихме един слух от анонимен канал до националния ефир за единадесет дни. Разказваме стъпките, защото следващия път ще изглеждат същите.",
     excerpt_en:
       "We traced a rumour from an anonymous channel to national broadcast in eleven days. We describe the steps, because next time they will look the same.",
     body_bg:
-      "Това е примерна публикация.\n\n## Единадесет дни\n\n**Ден 1.** Твърдението се появява в анонимен канал, без източник и без дата.\n\n**Ден 4.** Три страници го препубликуват, вече със снимка — стара, от друго събитие.\n\n**Ден 11.** Въпрос по темата в национален ефир, зададен така, сякаш твърдението е установен факт.\n\n> Механиката е винаги една и съща. Затова я описваме.",
+      "## Единадесет дни\n\n**Ден 1.** Твърдението се появява в анонимен канал, без източник и без дата.\n\n**Ден 4.** Три страници го препубликуват, вече със снимка — стара, от друго събитие.\n\n**Ден 11.** Въпрос по темата в национален ефир, зададен така, сякаш твърдението е установен факт.\n\n> Механиката е винаги една и съща. Затова я описваме.",
     body_en:
-      "This is an example post.\n\n## Eleven days\n\n**Day 1.** The claim appears in an anonymous channel, with no source and no date.\n\n**Day 4.** Three pages repost it, now with a photo — an old one, from a different event.\n\n**Day 11.** A question on the topic on national broadcast, phrased as if the claim were established fact.\n\n> The mechanics are always the same. That is why we describe them.",
-    cover_url: null,
+      "## Eleven days\n\n**Day 1.** The claim appears in an anonymous channel, with no source and no date.\n\n**Day 4.** Three pages repost it, now with a photo — an old one, from a different event.\n\n**Day 11.** A question on the topic on national broadcast, phrased as if the claim were established fact.\n\n> The mechanics are always the same. That is why we describe them.",
+    cover_url: "/visuals/news/news-cover-disinformation.png",
+    is_sample: true,
     published_at: "2026-05-03T09:00:00Z",
   },
 ];
@@ -138,8 +147,9 @@ function toNewsItem(row: NewsRow, locale: Locale): NewsItem {
     title: locale === "bg" ? row.title_bg : row.title_en,
     excerpt: pick(row.excerpt_bg, row.excerpt_en, locale),
     body: pick(row.body_bg, row.body_en, locale),
-    coverUrl: row.cover_url,
+    coverUrl: row.cover_url || NEWS_COVER_FALLBACK,
     publishedAt: row.published_at,
+    isSample: row.is_sample ?? false,
   };
 }
 

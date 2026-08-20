@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import ProgramCard from "@/components/ProgramCard";
 import Reveal from "@/components/Reveal";
@@ -45,6 +46,17 @@ export default async function AboutPage({ params }: Props) {
                 <p key={text.slice(0, 24)}>{text}</p>
               ))}
             </div>
+          </div>
+
+          <div className="relative mt-16 aspect-[16/9] bg-ink lg:mt-24">
+            <Image
+              src={t.mission.image}
+              alt={t.mission.imageAlt}
+              fill
+              sizes="(min-width: 1200px) 1200px, 100vw"
+              loading="lazy"
+              className="object-cover"
+            />
           </div>
         </div>
       </Reveal>

@@ -82,7 +82,9 @@
         "A square is where people gather to speak out loud. When it narrows, so does the chance of understanding what is actually happening. Free journalism is what keeps it open.",
         "In recent years, pressure on reporters in Bulgaria has moved from outright bans to quieter instruments: lawsuits, withdrawn advertising, refused access to information. At the same time, the flow of deliberately false claims has grown faster than the capacity to check it.",
         "The foundation works on all three fronts — it protects the people who investigate, takes manipulation apart in public, and teaches readers to recognise it themselves."
-      ]
+      ],
+      "image": "/visuals/about/about-ploshtad.png",
+      "imageAlt": "A stylised plan of a square: a round garden where the streets meet"
     },
     "principles": {
       "heading": "How we work",
@@ -135,7 +137,9 @@
           "legal orientation and referral to lawyers",
           "an annual report on the environment",
           "public positions on specific cases"
-        ]
+        ],
+        "image": "/visuals/programs/program-01-svoboda-na-pechata.png",
+        "imageAlt": "The foundation mark, propped up by a second mark behind it"
       },
       {
         "number": "02",
@@ -150,7 +154,9 @@
           "tracing how a story spreads",
           "analysis of recurring techniques",
           "materials for media to republish"
-        ]
+        ],
+        "image": "/visuals/programs/program-02-sreshtu-dezinformaciyata.png",
+        "imageAlt": "The foundation mark, taken apart into its four pieces"
       },
       {
         "number": "03",
@@ -165,7 +171,9 @@
           "workshops for teachers",
           "sessions in community centres",
           "teaching materials free to use"
-        ]
+        ],
+        "image": "/visuals/programs/program-03-mediyna-gramotnost.png",
+        "imageAlt": "The four pieces of the mark, put back together"
       }
     ]
   },
@@ -175,14 +183,24 @@
     "label": "News",
     "heading": "From the square",
     "empty": "Coming soon.",
-    "backToNews": "Back to news"
+    "backToNews": "Back to news",
+    "sampleBadge": "sample content",
+    "coverAlt": "A geometric illustration for the article, built from the foundation mark"
   },
   "gallery": {
     "metaTitle": "Gallery",
     "metaDescription": "Moments from the foundation's events and training sessions.",
     "label": "Gallery",
     "heading": "Moments",
-    "empty": "Coming soon."
+    "empty": "Coming soon.",
+    "viewer": {
+      "open": "Open the image full size",
+      "close": "Close",
+      "prev": "Previous image",
+      "next": "Next image",
+      "counter": "{n} of {total}",
+      "viewer": "Image viewer"
+    }
   },
   "contact": {
     "metaTitle": "Contact",

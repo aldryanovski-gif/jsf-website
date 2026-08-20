@@ -126,6 +126,9 @@ export default async function HomePage({ params }: Props) {
                     item={item}
                     locale={active}
                     readMore={dict.common.readMore}
+                    coverAlt={dict.news.coverAlt}
+                    sampleLabel={dict.news.sampleBadge}
+                    priority={index === 0}
                   />
                 </div>
               ))}

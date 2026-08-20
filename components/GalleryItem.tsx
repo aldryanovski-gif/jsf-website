@@ -9,9 +9,13 @@ type Props = {
   priority?: boolean;
 };
 
+/**
+ * Един кадър от галерията. Само външен вид — отварянето в голям размер
+ * се поема от GalleryGrid, за да остане този компонент сървърен.
+ */
 export default function GalleryItem({ image, sizes, priority }: Props) {
   return (
-    <figure className="bracketed">
+    <figure className="bracketed group">
       <div className="relative aspect-[4/3] overflow-hidden bg-ink">
         <Image
           src={image.imageUrl}
@@ -19,7 +23,8 @@ export default function GalleryItem({ image, sizes, priority }: Props) {
           fill
           sizes={sizes ?? "(min-width: 900px) 25vw, 50vw"}
           priority={priority}
-          className="object-cover"
+          loading={priority ? undefined : "lazy"}
+          className="object-cover transition-transform duration-[400ms] ease-[cubic-bezier(0.6,0,0.2,1)] group-hover:scale-[1.03]"
         />
       </div>
       <figcaption className="mono mt-3 text-slate">{image.caption}</figcaption>

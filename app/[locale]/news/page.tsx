@@ -40,12 +40,15 @@ export default async function NewsIndexPage({ params }: Props) {
         <p className="mono mt-16 text-slate">{dict.news.empty}</p>
       ) : (
         <div className="mt-14 grid items-start gap-8 mid:grid-cols-3">
-          {news.map((item) => (
+          {news.map((item, index) => (
             <NewsCard
               key={item.slug}
               item={item}
               locale={active}
               readMore={dict.common.readMore}
+              coverAlt={dict.news.coverAlt}
+              sampleLabel={dict.news.sampleBadge}
+              priority={index < 3}
             />
           ))}
         </div>
