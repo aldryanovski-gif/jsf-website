@@ -9,18 +9,25 @@ import LangToggle from "@/components/LangToggle";
 import type { Dictionary } from "@/lib/dictionary";
 import { href, pageKeys, type Locale } from "@/lib/i18n";
 
+/**
+ * Хедърът е клиентски компонент, затова получава само каквото ползва.
+ * Ако му подадем целия речник, React сериализира всичките текстове на
+ * сайта в HTML-а на всяка страница.
+ */
 type Props = {
   locale: Locale;
-  dict: Dictionary;
+  siteName: string;
+  nav: Dictionary["nav"];
+  langToggle: Dictionary["langToggle"];
 };
 
-export default function Header({ locale, dict }: Props) {
+export default function Header({ locale, siteName, nav, langToggle }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   const links = pageKeys.map((key) => ({
     key,
-    label: dict.nav[key],
+    label: nav[key],
     url: href(locale, key),
   }));
 
@@ -30,21 +37,21 @@ export default function Header({ locale, dict }: Props) {
         href="#main"
         className="mono sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
-        {dict.nav.skipToContent}
+        {nav.skipToContent}
       </a>
 
       <div className="mx-auto flex h-20 max-w-site items-center justify-between gap-6 px-4 sm:px-6 lg:h-24 lg:px-8">
-        <Link href={href(locale)} aria-label={dict.site.name} className="shrink-0">
+        <Link href={href(locale)} aria-label={siteName} className="shrink-0">
           <Image
             src="/brand/jsf-kompaktno-s-fon.svg"
-            alt={dict.site.name}
+            alt={siteName}
             width={238}
             height={56}
             className="h-9 w-auto sm:h-11 lg:h-14"
           />
         </Link>
 
-        <nav aria-label={dict.nav.menu} className="hidden lg:block">
+        <nav aria-label={nav.menu} className="hidden lg:block">
           <ul className="flex items-center gap-8">
             {links.map((link) => (
               <li key={link.key}>
@@ -61,7 +68,7 @@ export default function Header({ locale, dict }: Props) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LangToggle locale={locale} labels={dict.langToggle} />
+          <LangToggle locale={locale} labels={langToggle} />
 
           <button
             type="button"
@@ -70,7 +77,7 @@ export default function Header({ locale, dict }: Props) {
             aria-controls="mobile-nav"
             className="flex h-10 w-10 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-paper lg:hidden"
           >
-            <span className="sr-only">{open ? dict.nav.close : dict.nav.menu}</span>
+            <span className="sr-only">{open ? nav.close : nav.menu}</span>
             <svg
               viewBox="0 0 20 20"
               className="h-4 w-4"
@@ -99,7 +106,7 @@ export default function Header({ locale, dict }: Props) {
       {open && (
         <nav
           id="mobile-nav"
-          aria-label={dict.nav.menu}
+          aria-label={nav.menu}
           className="border-t border-hairline bg-paper lg:hidden"
         >
           <ul className="mx-auto max-w-site px-4 py-2 sm:px-6">

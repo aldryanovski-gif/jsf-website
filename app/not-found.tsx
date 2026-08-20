@@ -37,7 +37,12 @@ export default async function NotFound() {
   return (
     <html lang={locale} className={`${manrope.variable} ${plexMono.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <Header locale={locale} dict={dict} />
+        <Header
+          locale={locale}
+          siteName={dict.site.name}
+          nav={dict.nav}
+          langToggle={dict.langToggle}
+        />
 
         <main id="main" className="flex-1">
           <section className="relative overflow-hidden">

@@ -81,7 +81,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         </noscript>
       </head>
       <body className="flex min-h-screen flex-col">
-        <Header locale={locale} dict={dict} />
+        <Header
+          locale={locale}
+          siteName={dict.site.name}
+          nav={dict.nav}
+          langToggle={dict.langToggle}
+        />
         <main id="main" className="flex-1">
           {children}
         </main>
