@@ -57,7 +57,7 @@ npm run dev
 3. В **Environment Variables** добави трите променливи от `.env.local`:
    `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` и
    `NEXT_PUBLIC_SITE_URL` (истинският адрес на сайта, например
-   `https://jsf.bg` — той влиза в картата на сайта и в данните за споделяне).
+   `https://journalistsquare.com` — той влиза в картата на сайта и в данните за споделяне).
 4. **Deploy.**
 
 Всяко следващо качване в GitHub обновява сайта само.
