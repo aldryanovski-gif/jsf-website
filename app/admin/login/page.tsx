@@ -93,6 +93,12 @@ export default function LoginPage() {
         </button>
       </form>
 
+      <p className="mono mt-8">
+        <Link href="/admin/zabravena-parola" className="link-underline">
+          Забравена парола
+        </Link>
+      </p>
+
       <p className="mono mt-12 text-slate">
         <Link href="/bg" className="link-underline">
           ← Към сайта
