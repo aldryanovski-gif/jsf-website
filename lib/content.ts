@@ -137,14 +137,20 @@ const SAMPLE_GALLERY: GalleryRow[] = [
   },
 ];
 
+/**
+ * Ако няма превод, английският сайт показва българското — по-добре от
+ * празна страница. Решение на фондацията.
+ */
 function pick(bg: string | null, en: string | null, locale: Locale): string {
-  return (locale === "bg" ? bg : en) ?? "";
+  if (locale === "bg") return bg ?? "";
+  return en?.trim() || bg || "";
 }
 
 function toNewsItem(row: NewsRow, locale: Locale): NewsItem {
   return {
     slug: row.slug,
-    title: locale === "bg" ? row.title_bg : row.title_en,
+    title:
+      locale === "bg" ? row.title_bg : row.title_en?.trim() || row.title_bg,
     excerpt: pick(row.excerpt_bg, row.excerpt_en, locale),
     body: pick(row.body_bg, row.body_en, locale),
     coverUrl: row.cover_url || NEWS_COVER_FALLBACK,

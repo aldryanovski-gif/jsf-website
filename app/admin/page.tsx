@@ -119,7 +119,9 @@ export default async function AdminHome() {
           <h2 className="text-h3 text-ink">
             Галерия <span className="mono text-slate">({galleryCount ?? 0})</span>
           </h2>
-          <span className="mono text-slate">скоро</span>
+          <Link href="/admin/galeria" className="btn">
+            Управлявай снимките
+          </Link>
         </div>
       </section>
     </main>
