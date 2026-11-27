@@ -1,3 +1,4 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import {
@@ -12,6 +13,9 @@ import {
  * Езикът е винаги в адреса: /bg/... и /en/...
  * Сегментите на страниците са преведени (/bg/za-nas, /en/about), а вътрешно
  * се пренаписват към една обща папка (app/[locale]/about), за да не дублираме код.
+ *
+ * Панелът на редакторите (/admin) стои извън тази логика — той е на един език
+ * и вместо пренасочване му освежаваме сесията.
  */
 function withLocale(request: NextRequest, locale: string) {
   const headers = new Headers(request.headers);
@@ -19,8 +23,41 @@ function withLocale(request: NextRequest, locale: string) {
   return headers;
 }
 
-export default function proxy(request: NextRequest) {
+/**
+ * Държи сесията на редактора жива. Без това токенът изтича и панелът
+ * започва да изхвърля при всяко второ презареждане.
+ */
+async function refreshEditorSession(request: NextRequest) {
+  const response = NextResponse.next({ request });
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          for (const { name, value, options } of cookiesToSet) {
+            response.cookies.set(name, value, options);
+          }
+        },
+      },
+    },
+  );
+
+  await supabase.auth.getUser();
+  return response;
+}
+
+export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return refreshEditorSession(request);
+  }
+
   const segments = pathname.split("/").filter(Boolean);
 
   // Начало: / -> /bg
@@ -74,5 +111,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|brand|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)"],
+  matcher: ["/((?!_next|brand|visuals|sample|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)"],
 };
